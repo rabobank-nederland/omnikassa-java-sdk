@@ -22,7 +22,8 @@ the [SDK manual](https://github.com/rabobank-nederland/omnikassa-sdk-doc/blob/ma
 
 ### Version 1.19.2
 
-* Added optional refund reason support to SDK refund requests and the example webshop.
+* Added optional refund reason support to SDK refund requests.
+* Added optional consumer contact details to SDK refund requests.
 
 ### Version 1.19.1
 

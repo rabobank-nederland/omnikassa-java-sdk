@@ -47,6 +47,18 @@
                 </td>
             </tr>
             <tr>
+                <td>Consumer first name:</td>
+                <td><input name="consumerFirstName" class="form-control"/></td>
+            </tr>
+            <tr>
+                <td>Consumer last name:</td>
+                <td><input name="consumerLastName" class="form-control"/></td>
+            </tr>
+            <tr>
+                <td>Consumer email:</td>
+                <td><input type="email" name="consumerEmail" class="form-control"/></td>
+            </tr>
+            <tr>
                 <td colspan="2" class="text-center"><input type="submit" value="Submit a Refund"
                                                            class="btn btn-primary"/></td>
             </tr>

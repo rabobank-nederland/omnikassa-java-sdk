@@ -7,6 +7,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import kong.unirest.json.JSONObject;
 import lombok.SneakyThrows;
 import nl.rabobank.gict.payments_savings.omnikassa_frontend.sdk.exceptions.ApiResponseException;
+import nl.rabobank.gict.payments_savings.omnikassa_frontend.sdk.model.ConsumerContactDetails;
 import nl.rabobank.gict.payments_savings.omnikassa_frontend.sdk.model.IdealFastCheckoutOrder;
 import nl.rabobank.gict.payments_savings.omnikassa_frontend.sdk.model.enums.CountryCode;
 import nl.rabobank.gict.payments_savings.omnikassa_frontend.sdk.model.enums.Gender;
@@ -457,9 +458,15 @@ class WebshopController {
     private RefundDetailsResponse initiateRefundTransaction(HttpServletRequest request)
             throws RabobankSdkException, IllegalArgumentException {
         Money money = Money.fromEuros(EUR, BigDecimal.valueOf(Double.parseDouble(request.getParameter("amount"))));
+        String firstName = StringUtils.defaultIfBlank(request.getParameter("consumerFirstName"), null);
+        String lastName = StringUtils.defaultIfBlank(request.getParameter("consumerLastName"), null);
+        String email = StringUtils.defaultIfBlank(request.getParameter("consumerEmail"), null);
+        ConsumerContactDetails consumerContactDetails = firstName == null && lastName == null && email == null
+                ? null : new ConsumerContactDetails(firstName, lastName, email);
         InitiateRefundRequest refundRequest = new InitiateRefundRequest(money, request.getParameter("description"),
                                                                         StringUtils.isEmpty(request.getParameter("vat")) ? null : VatCategory.valueOf(request.getParameter("vat")),
-                                                                        StringUtils.isEmpty(request.getParameter("refundReason")) ? null : RefundReason.valueOf(request.getParameter("refundReason")));
+                                                                        StringUtils.isEmpty(request.getParameter("refundReason")) ? null : RefundReason.valueOf(request.getParameter("refundReason")),
+                                                                        consumerContactDetails);
 
         RefundDetailsResponse response = endpoint.initiateRefundTransaction(refundRequest, UUID.fromString(request.getParameter("transactionId")), UUID.randomUUID());
 
