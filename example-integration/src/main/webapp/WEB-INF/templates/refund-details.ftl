@@ -25,7 +25,7 @@
         </tr>
         <tr>
             <td>Amount:</td>
-            <td>${refundDetailsResponse.refundMoney.amount/100.0}</td>
+            <td>${refundDetailsResponse.refundMoney.amount?string["0.00"]}</td>
         </tr>
         <tr>
             <td>Vat:</td>
@@ -46,7 +46,7 @@
         <#if transactionRefundableDetails??>
             <tr>
                 <td>Refundable Amount:</td>
-                <td>${transactionRefundableDetails.refundableMoney.amount/100.0}</td>
+                <td>${transactionRefundableDetails.refundableMoney.amount?string["0.00"]}</td>
             </tr>
         </#if>
     </table>
