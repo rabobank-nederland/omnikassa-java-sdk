@@ -17,7 +17,7 @@
     <table class="table">
         <tr>
             <td>Refundable Amount</td>
-            <td>${transactionRefundableDetails.refundableMoney.amount/100.0}</td>
+            <td>${transactionRefundableDetails.refundableMoney.amount?string["0.00"]}</td>
         </tr>
     </table>
     <form action="submitRefund" method="post">
@@ -34,6 +34,29 @@
             <tr>
                 <td>Description:</td>
                 <td><input name="description" class="form-control"/></td>
+            </tr>
+            <tr>
+                <td>Refund reason:</td>
+                <td>
+                    <select name="refundReason" class="form-control">
+                        <option value="">None</option>
+                        <#list refundReasons as reason>
+                            <option value="${reason}">${reason}</option>
+                        </#list>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Consumer first name:</td>
+                <td><input name="consumerFirstName" class="form-control"/></td>
+            </tr>
+            <tr>
+                <td>Consumer last name:</td>
+                <td><input name="consumerLastName" class="form-control"/></td>
+            </tr>
+            <tr>
+                <td>Consumer email:</td>
+                <td><input type="email" name="consumerEmail" class="form-control"/></td>
             </tr>
             <tr>
                 <td colspan="2" class="text-center"><input type="submit" value="Submit a Refund"

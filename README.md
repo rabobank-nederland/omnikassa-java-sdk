@@ -20,6 +20,11 @@ the [SDK manual](https://github.com/rabobank-nederland/omnikassa-sdk-doc/blob/ma
 
 ## Release notes
 
+### Version 1.19.2
+
+* Added optional refund reason support to SDK refund requests.
+* Added optional consumer contact details to SDK refund requests.
+
 ### Version 1.19.1
 
 * Added SDK support for sending X-Plugin-Name and X-Plugin-Version headers on order announcement calls.
